@@ -2,49 +2,46 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Đọc CSV với PapaParse</title>
+  <title>Đọc CSV tự động</title>
 </head>
 <body>
 
-  <h2>Chọn file CSV để đọc</h2>
-  <input type="file" id="csvFile" accept=".csv">
+  <h2>Dữ liệu đọc từ data.csv</h2>
 
-  <br><br>
   <table border="1" id="csvTable"></table>
 
-  <!-- Thư viện PapaParse -->
+  <!-- PapaParse -->
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
   <script>
-    document.getElementById('csvFile').addEventListener('change', function(e) {
-      Papa.parse(e.target.files[0], {
-        header: true, // chuyển mỗi dòng thành object
-        skipEmptyLines: true,
-        complete: function(results) {
-          const data = results.data;
-          renderTable(data);
-        }
-      });
+    // Đọc CSV tự động khi tải trang
+    Papa.parse("worldcities.csv", {
+      download: true,     // bắt buộc khi đọc file từ URL
+      header: true,       // chuyển dữ liệu thành object
+      skipEmptyLines: true,
+      complete: function(results) {
+        renderTable(results.data);
+      }
     });
 
     function renderTable(data) {
-      let table = document.getElementById("csvTable");
-      table.innerHTML = ""; // clear bảng cũ nếu có
+      const table = document.getElementById("csvTable");
+      table.innerHTML = "";
 
-      // Tạo header
-      let headerRow = document.createElement("tr");
+      // Header
+      const headerRow = document.createElement("tr");
       Object.keys(data[0]).forEach(key => {
-        let th = document.createElement("th");
+        const th = document.createElement("th");
         th.innerText = key;
         headerRow.appendChild(th);
       });
       table.appendChild(headerRow);
 
-      // Tạo các dòng dữ liệu
+      // Rows
       data.forEach(row => {
-        let tr = document.createElement("tr");
+        const tr = document.createElement("tr");
         Object.values(row).forEach(val => {
-          let td = document.createElement("td");
+          const td = document.createElement("td");
           td.innerText = val;
           tr.appendChild(td);
         });
